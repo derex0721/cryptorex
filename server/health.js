@@ -11,7 +11,6 @@ function formatAlert(result) {
   return [`${icon} *看板数据${label}*`, '', ...lines, '', `🕐 ${bjTime}`, `🔗 ${process.env.RU7_API_BASE || ''}/api/health`].join('\n');
 }
 
-export const config = { maxDuration: 60 };
 
 export default async function handler(req, res) {
   const isCron = process.env.CRON_SECRET && req.headers.authorization === `Bearer ${process.env.CRON_SECRET}`;

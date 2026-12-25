@@ -4,7 +4,7 @@
 
 An open-source crypto + US-equity market dashboard (live prices, derivatives, on-chain analytics, prediction markets, Hyperliquid, DeFi LP, AI Q&A). Static frontend + Vercel serverless functions, no build step. UI is Chinese-first with an English layer (`/en`).
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRU7superbeauty%2Fru7-one)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fderex0721%2Fcryptorex)
 
 > ⚠️ 本项目展示的所有数据与 AI 输出仅供参考，**不构成任何投资建议**。Information only — not investment advice.
 
@@ -13,7 +13,8 @@ An open-source crypto + US-equity market dashboard (live prices, derivatives, on
 ```
 public/        静态页面（首页、/stocks 美股终端、/hyperliquid、/polymarket、/holders、/coin、/lp …）
 public/js/     首页脚本，按板块拆分（core / market / signals / chat / hot / futures …，init.js 最后加载）
-api/           Vercel Functions：行情、衍生品、链上、美股、AI 等数据接口
+api/index.js   唯一的 Vercel Function（免费版上限 12 个），按路径分发到 server/
+server/        行情、衍生品、链上、美股、AI 等数据接口；新增接口后要在 api/index.js 注册
 mcp/           MCP server，把看板数据暴露给 Claude / Cursor 等 AI 客户端
 scripts/       本地辅助脚本（生成 Robinhood 代币表等）
 vercel.json    路由、缓存头、Cron
@@ -76,8 +77,8 @@ RU7_API_BASE=https://your-domain.com node server.js
 
 ## 安全提示
 
-- `api/` 下的 AI 类接口（`ai-screen`、`ai-stock-take`、`grok-x`、`kol-portfolio`、`translate`、`hot-digest`）和 `api/tool/*` **没有鉴权**，只依赖 CDN 缓存。公开部署时，别人可以换参数绕过缓存直接消耗你的 API 额度。建议在 Vercel Firewall 里配置限流，并在各 AI 平台设置用量上限。
-- `api/bybit-closed-pnl` 会把 `BYBIT_API_KEY` 对应账户的已平仓盈亏**公开展示**。不需要就别配置；需要的话请用只读子账户。
+- `/api/` 下的 AI 类接口（`ai-screen`、`ai-stock-take`、`grok-x`、`kol-portfolio`、`translate`、`hot-digest`）和 `/api/tool/*` **没有鉴权**，只依赖 CDN 缓存。公开部署时，别人可以换参数绕过缓存直接消耗你的 API 额度。建议在 Vercel Firewall 里配置限流，并在各 AI 平台设置用量上限。
+- `/api/bybit-closed-pnl` 会把 `BYBIT_API_KEY` 对应账户的已平仓盈亏**公开展示**。不需要就别配置；需要的话请用只读子账户。
 - 不要把 `.env*` 提交进仓库（已在 `.gitignore` 中排除）。
 
 ## 统计

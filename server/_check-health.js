@@ -1,4 +1,4 @@
-// Shared health check logic — used by api/health.js (GET endpoint) and api/cron/health-check.js (cron)
+// Shared health check logic — used by server/health.js (GET endpoint) and server/cron/health-check.js (cron)
 // Underscore prefix: Vercel treats this as a private module, not a route
 
 const CF_WORKER = process.env.SIGNALS_WORKER_URL || ''; // 信号 Worker（不在本仓库），未配置时跳过该项检查

@@ -5,7 +5,6 @@
 //
 //   GET  → { configured: boolean }   前端用它决定显示聊天框还是「未配置」提示
 //   POST → 原样转发请求体与响应
-export const config = { maxDuration: 40 };
 
 const NOT_CONFIGURED = {
   zh: 'AI 对话未配置：部署你自己的对话后端，并设置环境变量 SIGNALS_WORKER_URL',

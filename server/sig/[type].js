@@ -5,7 +5,6 @@
 // 没配就明确返回 not_configured，前端据此显示「未配置」而不是一片空白。
 const TYPE_RE = /^[a-z0-9-]{1,40}$/;
 
-export const config = { maxDuration: 20 };
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');

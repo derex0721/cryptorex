@@ -3,7 +3,7 @@
 //
 // 用途：首页「Alpha 待上合约」卡 —— Alpha 代币还没上币安合约，但已经上了 Bybit / OKX / Hyperliquid / Aster / Bitget
 // 永续的，往往是币安合约上币的前置信号。带价格是为了前端做同名撞名剔除（偏差 8% 内才算同一个币，
-// 做法同 api/ladder.js 的价格对照）。名单变化慢，边缘缓存 10 分钟。
+// 做法同 server/ladder.js 的价格对照）。名单变化慢，边缘缓存 10 分钟。
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
 const T = 12000;
 

@@ -6,7 +6,7 @@
 //
 // public/ 下是共享全局作用域的普通脚本（函数会被 HTML 里的内联事件和其它文件调用），
 // 所以关掉 no-undef / no-unused-vars / no-redeclare，只留能查出真 bug 的规则。
-// api/、mcp/ 是 ES 模块，按完整规则检查。
+// api/、server/、mcp/ 是 ES 模块，按完整规则检查。
 const rules = {
   'constructor-super': 'error',
   'for-direction': 'error',
@@ -81,7 +81,7 @@ const nodeGlobals = Object.fromEntries([
 export default [
   { ignores: ['node_modules/**', '.vercel/**'] },
   {
-    files: ['api/**/*.js', 'mcp/**/*.js', 'mcp/**/*.mjs', 'scripts/**/*.mjs', 'eslint.config.mjs'],
+    files: ['api/**/*.js', 'server/**/*.js', 'mcp/**/*.js', 'mcp/**/*.mjs', 'scripts/**/*.mjs', 'eslint.config.mjs'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: nodeGlobals },
     rules,
   },

@@ -1,9 +1,9 @@
-// Vercel Cron：每 30 分钟把 Robinhood 生态那几个接口在后台跑一遍，
-// 让边缘缓存始终是热的 —— 读者永远不用等上游（这些上游一慢就是十几秒）。
+// Vercel Cron：每天一次（Vercel 免费版上限）把 Robinhood 生态那几个接口在后台跑一遍，
+// 顺便预热边缘缓存（这些上游一慢就是十几秒）。升级 Pro 后可在 vercel.json 改回 */30。
 //
 // 为什么需要：/api/rhchain?type=tokens 缓存 10 分钟、holders 30 分钟、/api/ladder 15 分钟。
 // 没人踩的时候缓存会过期，下一个访客就得站在原地等 CoinGecko / Robinscan / DexScreener 全跑一轮。
-// 定时任务替他们等。
+// 每天一次只能预热当次；其余时间第一个访客仍要等上游。
 //
 // 幂等、无副作用：只是 GET 自己的公开接口把缓存焐热，没有写操作，所以不加鉴权也无所谓。
 const TARGETS = [

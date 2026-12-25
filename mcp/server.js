@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ru7-market MCP server — stdio transport.
-// Tool implementations live in tools.js (shared with api/tool/[name].js REST).
+// Tool implementations live in tools.js (shared with server/tool/[name].js REST).
 // Env: RU7_API_BASE (default http://localhost:3000), RU7_TIMEOUT_MS (default 15000)
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';

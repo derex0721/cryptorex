@@ -1,6 +1,6 @@
 // ru7-market shared tool implementations.
 // Single source of truth for both stdio MCP (mcp/server.js) and
-// HTTP REST (api/tool/[name].js).
+// HTTP REST (server/tool/[name].js).
 
 const DEFAULT_BASE = 'http://localhost:3000'; // 指向你自己的部署：RU7_API_BASE=https://your-domain
 const DEFAULT_TIMEOUT_MS = 15000;
